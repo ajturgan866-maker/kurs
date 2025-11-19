@@ -1,0 +1,13 @@
+import google.generativeai as genai
+from dotenv import load_dotenv
+import os
+
+# Загружаем ключ из .env
+load_dotenv()
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+# Разворачиваем генератор в список
+models = list(genai.list_models())
+for model in models:
+    print(model)
+
